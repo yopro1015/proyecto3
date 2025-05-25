@@ -1,0 +1,15 @@
+<h1>Platos disponibles</h1>
+
+<ul>
+  <% @products.each do |product| %>
+    <li>
+      <strong><%= product[:name] %></strong> - $<%= product[:price] %>
+      <p><%= product[:description] %></p>
+      <%= button_to "Agregar al carrito", add_to_cart_path(product[:id]), method: :post %>
+    </li>
+  <% end %>
+</ul>
+
+<hr>
+
+<%= link_to "Ver carrito", cart_path, class: "btn" %>

@@ -1,0 +1,21 @@
+<h1>Carrito de Compras</h1>
+
+<% if @cart_items.empty? %>
+  <p>Tu carrito está vacío.</p>
+<% else %>
+  <ul>
+    <% @cart_items.each_with_index do |item, index| %>
+      <li>
+        <%= item[:name] %> - $<%= item[:price] %>
+        <%= button_to "Quitar", remove_from_cart_path(session[:cart][index]), method: :delete, data: { confirm: "¿Eliminar este producto?" } %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= button_to "Cancelar compra", clear_cart_path, method: :delete, data: { confirm: "¿Estás seguro de cancelar la compra?" }, class: "btn btn-danger" %>
+<% end %>
+
+<%= link_to "Seguir comprando", products_path %>
+
+
+
