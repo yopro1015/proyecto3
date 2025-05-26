@@ -1,4 +1,8 @@
 source "https://rubygems.org"
+# andres
+# gem "bcrypt", "~> 3.1.7"
+# gem "device" creo que es opcional
+# andres
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2"

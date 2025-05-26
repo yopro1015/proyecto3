@@ -1,0 +1,54 @@
+<!-- app/views/sessions/new.html.erb -->
+
+<div class="formulario-login">
+  <h1>Iniciar sesión</h1>
+
+  <% if flash[:alert] %>
+    <div class="alert"><%= flash[:alert] %></div>
+  <% end %>
+
+  <%= form_with url: login_path, method: :post, local: true do |f| %>
+    <div class="campo">
+      <%= f.label :username, "Usuario" %><br>
+      <%= f.text_field :username, required: true, placeholder: "Nombre de usuario" %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :password, "Contraseña" %><br>
+      <%= f.password_field :password, required: true, placeholder: "Contraseña" %>
+    </div>
+
+    <div class="acciones">
+      <%= f.submit "Ingresar" %>
+    </div>
+  <% end %>
+
+  <div class="registro">
+    ¿No tienes cuenta? <%= link_to "Regístrate aquí", new_user_path %>
+  </div>
+</div>
+
+<style>
+  .formulario-login {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+  .campo {
+    margin-bottom: 15px;
+  }
+  .alert {
+    color: red;
+    margin-bottom: 15px;
+  }
+  .acciones {
+    text-align: center;
+  }
+  .registro {
+    margin-top: 20px;
+    text-align: center;
+  }
+</style>
