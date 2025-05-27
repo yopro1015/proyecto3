@@ -5,7 +5,6 @@ class UsersController < ApplicationController
   before_action :authorize_user_or_admin, only: [ :edit, :update ]
   before_action :require_admin, only: [ :edit, :update, :eliminar ]
 
-
   # GET /users
   def index
     @users = User.all
@@ -26,13 +25,12 @@ class UsersController < ApplicationController
     if @user.save
       redirect_to login_path, notice: "Usuario creado con éxito. Inicia sesión."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
   # GET /users/:id/edit
   def edit
-    # hola
   end
 
   # PATCH/PUT /users/:id
@@ -57,24 +55,28 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
   end
 
-  # Parámetros permitidos para crear un usuario (incluye rol)
-  def user_params_create
-    params.require(:user).permit(:username, :email, :password, :password_confirmation, :role)
+  def authorize_user_or_admin
+    unless current_user == @user || current_user&.admin?
+      redirect_to root_path, alert: "No tienes permiso para editar este usuario."
+    end
   end
 
-  # Parámetros permitidos para actualizar usuario
-  # Solo admin puede actualizar el rol
+  # Para creación (por admin o registro normal)
+  def user_params_create
+    permitted = [:username, :email, :password, :password_confirmation]
+    permitted << :role if current_user&.admin?
+    
+    params.require(:user).permit(permitted).tap do |whitelisted|
+      whitelisted[:role] ||= "usuario"
+    end
+  end
+
+  # Para actualización
   def user_params_update
     if current_user&.admin?
       params.require(:user).permit(:username, :email, :password, :password_confirmation, :role)
     else
       params.require(:user).permit(:username, :email, :password, :password_confirmation)
-    end
-  end
-
-  def authorize_user_or_admin
-    unless current_user == @user || current_user&.admin?
-      redirect_to root_path, alert: "No tienes permiso para editar este usuario."
     end
   end
 end

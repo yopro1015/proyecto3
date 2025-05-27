@@ -1,0 +1,61 @@
+<!-- app/views/users/new.html.erb -->
+
+<h1>Registro de Usuario</h1>
+
+
+
+<%= form_with model: @user, local: true do |f| %>
+  <% if @user.errors.any? %>
+    <div class="errores">
+      <h2><%= pluralize(@user.errors.count, "error") %> impiden guardar el usuario:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="campo">
+    <%= f.label :username, "Nombre de usuario" %><br>
+    <%= f.text_field :username, required: true %>
+  </div>
+
+  <div class="campo">
+    <%= f.label :email, "Correo electrónico" %><br>
+    <%= f.email_field :email, required: true %>
+  </div>
+
+  <div class="campo">
+    <%= f.label :password, "Contraseña" %><br>
+    <%= f.password_field :password, required: true %>
+  </div>
+
+  <div class="campo">
+    <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
+    <%= f.password_field :password_confirmation, required: true %>
+  </div>
+
+  <div class="campo">
+    <%= f.label :role, "Rol" %><br>
+    <%= f.select :role, [["Usuario", "usuario"], ["Admin", "admin"], ["Cocinero", "cocinero"]], {}, { required: true } %>
+  </div>
+
+
+  <div class="acciones">
+    <%= f.submit "Crear Usuario" %>
+  </div>
+<% end %>
+
+<p><%= link_to "volver", root_path %></p>
+
+
+<style>
+  .campo {
+    margin-bottom: 15px;
+  }
+  .errores {
+    color: red;
+    margin-bottom: 20px;
+  }
+</style>

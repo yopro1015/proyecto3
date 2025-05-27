@@ -2,6 +2,8 @@
 
 <h1>Registro de Usuario</h1>
 
+
+
 <%= form_with model: @user, local: true do |f| %>
   <% if @user.errors.any? %>
     <div class="errores">
@@ -33,13 +35,7 @@
     <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
     <%= f.password_field :password_confirmation, required: true %>
   </div>
-
-  <div class="campo">
-    <%= f.label :role, "Rol" %><br>
-    <%= f.select :role, [["Usuario", "usuario"], ["Admin", "admin"], ["Cocinero", "cocinero"]], {}, { required: true } %>
-  </div>
-
-
+  
   <div class="acciones">
     <%= f.submit "Crear Usuario" %>
   </div>

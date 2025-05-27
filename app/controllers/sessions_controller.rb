@@ -11,11 +11,11 @@ class SessionsController < ApplicationController
 
       # Redirección según el rol del usuario
       if user.admin?
-        redirect_to admin_path
+        redirect_to admin_orders_path
       elsif user.cocinero?
-        redirect_to cocinero_path
+        redirect_to admin_orders_path
       else
-        redirect_to hola_path
+        redirect_to products_path
       end
     else
       flash.now[:alert] = "Usuario o contraseña inválidos"

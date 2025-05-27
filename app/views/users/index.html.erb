@@ -28,8 +28,12 @@
   </tbody>
 </table>
 
-<%= link_to "Nuevo Usuario", new_user_path, class: "btn" %>
 <%= link_to "Volver", pages_admin_path %>
+<% if current_user&.admin? %>
+  <%= link_to "Agregar nuevo usuario", new_admin_user_path, class: "btn btn-primary" %>
+<% end %>
+
+
 <style>
   table {
     width: 100%;

@@ -1,8 +1,17 @@
 <h1>Pedido #<%= @order.id %></h1>
 
-<p><strong>Cliente:</strong> <%= @order.customer_name %></p>
+<p><strong>Cliente:</strong> <%= @order.user.username %></p>
 <p><strong>Total:</strong> <%= number_to_currency(@order.total) %></p>
-<p><strong>Estado:</strong> <%= @order.status %></p>
+<p><strong>Estado:</strong> <%= @order.status.capitalize %></p>
+
+<h2>Productos</h2>
+<ul>
+  <% @order.order_products.includes(:product).each do |order_product| %>
+    <li>
+      <%= order_product.product.name %> — Cantidad: <%= order_product.quantity %> — Precio unitario: <%= number_to_currency(order_product.product.price) %>
+    </li>
+  <% end %>
+</ul>
 
 <h2>Cambiar estado del pedido</h2>
 <%= form_with model: [:admin, @order], local: true do |form| %>

@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   # andres
-  root "sessions#new"
+  root "products#index"
 
   get    "/login",  to: "sessions#new"
   post   "/login",  to: "sessions#create"
@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get "pages/admin", to: "pages#admin", as: "pages_admin"
   post "/users/:id/eliminar", to: "users#eliminar", as: "borrar_usuario"
 
-  # resources :users, except: [ :show ]
+  resources :users, except: [ :show ]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
@@ -32,5 +32,6 @@ Rails.application.routes.draw do
   # root "posts#index"
   namespace :admin do
     resources :orders, only: [ :index, :show, :update ]
+    resources :users, only: [:new, :create]
   end
 end

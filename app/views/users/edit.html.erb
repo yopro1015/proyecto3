@@ -24,7 +24,7 @@
 
   <div class="campo">
     <%= f.label :role, "Rol" %><br>
-    <%= f.select :role, options_for_select([["Usuario", "usuario"], ["Admin", "admin"], ["Cocinero", "cocinero"]], @user.role) %>
+    <%= f.select :role, value: "usuario" %>
   </div>
 
   <div class="acciones">

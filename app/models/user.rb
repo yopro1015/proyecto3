@@ -7,6 +7,14 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 2 }, if: -> { new_record? || !password.nil? }
   validates :role, presence: true, inclusion: { in: %w[usuario admin cocinero] }
 
+  validate :only_one_admin, if: -> { role == "admin" }
+
+  def only_one_admin
+    if User.where(role: "admin").exists?
+      errors.add(:role, "ya existe un administrador registrado")
+    end
+  end
+
   # opcional
   def admin?
     role == "admin"
@@ -19,4 +27,7 @@ class User < ApplicationRecord
   def usuario?
     role == "usuario"
   end
+
+  has_many :orders, dependent: :destroy
+
 end
