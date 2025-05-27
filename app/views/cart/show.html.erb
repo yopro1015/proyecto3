@@ -6,7 +6,7 @@
   <ul>
     <% @cart_items.each_with_index do |item, index| %>
       <li>
-        <%= item[:name] %> - $<%= item[:price] %>
+        <%= item.name %> - $<%= item.price %>
         <%= button_to "Quitar", remove_from_cart_path(session[:cart][index]), method: :delete, data: { confirm: "¿Eliminar este producto?" } %>
       </li>
     <% end %>
@@ -15,7 +15,8 @@
   <%= button_to "Cancelar compra", clear_cart_path, method: :delete, data: { confirm: "¿Estás seguro de cancelar la compra?" }, class: "btn btn-danger" %>
 
   <!-- Botón para generar una orden -->
-  <%= button_to "Generar Orden", create_order_path, method: :post, class: "btn btn-primary" %>
+  <%= button_to "Generar Orden", create_order_path, method: :post %>
+
 <% end %>
 
 <%= link_to "Seguir comprando", products_path %>
@@ -24,12 +25,14 @@
 
 <% if @last_order %>
   <h2>Orden generada</h2>
-  <p><strong>Estado:</strong> <%= @last_order.status %></p>
+  <p><strong>ID de la orden:</strong> <%= @last_order.id %></p>
+  <p><strong>Estado:</strong> <%= @last_order.status || "Sin estado definido" %></p>
   <ul>
-    <% @last_order.order_items.each do |item| %>
-      <li><%= item.product.name %> - Cantidad: <%= item.quantity %></li>
+    <% @last_order.order_products.includes(:product).each do |item| %>
+      <li>
+        <%= item.product.name %> - Cantidad: <%= item.quantity %> - Subtotal: $<%= item.product.price * item.quantity %>
+      </li>
     <% end %>
   </ul>
-  <p><strong>Total:</strong> $<%= @last_order.total_price %></p>
+  <p><strong>Total:</strong> $<%= @last_order.total %></p>
 <% end %>
-

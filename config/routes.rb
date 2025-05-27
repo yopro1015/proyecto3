@@ -22,7 +22,7 @@ Rails.application.routes.draw do
   get "/cart", to: "cart#show", as: :cart
   delete "/cart", to: "cart#clear", as: "clear_cart"
   delete "/cart/remove/:id", to: "cart#remove", as: "remove_from_cart"
-  post "/orders/create", to: "orders#create", as: :create_order
+  post 'cart/create_order', to: 'cart#create_order', as: :create_order
 
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
