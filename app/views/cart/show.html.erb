@@ -23,16 +23,26 @@
 
 <hr>
 
-<% if @last_order %>
-  <h2>Orden generada</h2>
-  <p><strong>ID de la orden:</strong> <%= @last_order.id %></p>
-  <p><strong>Estado:</strong> <%= @last_order.status || "Sin estado definido" %></p>
-  <ul>
-    <% @last_order.order_products.includes(:product).each do |item| %>
-      <li>
-        <%= item.product.name %> - Cantidad: <%= item.quantity %> - Subtotal: $<%= item.product.price * item.quantity %>
-      </li>
-    <% end %>
-  </ul>
-  <p><strong>Total:</strong> $<%= @last_order.total %></p>
+<% if @user_orders.any? %>
+  <h2>Tus órdenes</h2>
+
+  <% @user_orders.each do |order| %>
+    <div class="order">
+      <p><strong>ID de la orden:</strong> <%= order.id %></p>
+      <p><strong>Estado:</strong> <%= order.status || "Sin estado definido" %></p>
+      <ul>
+        <% order.order_products.each do |item| %>
+          <li>
+            <%= item.product.name %> - Cantidad: <%= item.quantity %> - Subtotal: $<%= item.product.price * item.quantity %>
+          </li>
+        <% end %>
+      </ul>
+      <p><strong>Total:</strong> $<%= order.total %></p>
+    </div>
+    <hr>
+  <% end %>
+
+<% else %>
+  <p>No has generado ninguna orden aún.</p>
 <% end %>
+

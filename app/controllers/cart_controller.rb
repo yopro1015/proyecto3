@@ -8,12 +8,15 @@ class CartController < ApplicationController
 
   def show
     product_ids = session[:cart] || []
-    @cart_items = product_ids.map { |id| Product.find(id) } rescue []
+    @cart_items = product_ids.map { |id| Product.find_by(id: id) }.compact
 
-    if session[:last_order_id]
-      @last_order = Order.find_by(id: session[:last_order_id])
+    if logged_in?
+      @user_orders = current_user.orders.includes(order_products: :product).order(created_at: :desc)
+    else
+      @user_orders = []
     end
   end
+
 
   def clear
     session[:cart] = []
