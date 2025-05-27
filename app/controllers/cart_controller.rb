@@ -11,8 +11,14 @@ class CartController < ApplicationController
     # Obtiene la lista de IDs del carrito (ya como enteros)
     product_ids = session[:cart] || []
     # Consulta los productos que están en la base de datos con esos IDs
-    @cart_items = Product.where(id: product_ids)
+    @cart_items = session[:cart].map { |id| Product.find(id) } rescue []
+
+    if session[:last_order_id]
+      @last_order = Order.find_by(id: session[:last_order_id])
+    end
   end
+
+
 
   # Vacía el carrito
   def clear

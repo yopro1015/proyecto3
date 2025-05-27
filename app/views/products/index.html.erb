@@ -1,18 +1,33 @@
 <h1>Platos disponibles</h1>
 
-<%= link_to "Iniciar sesión", login_path, class: "btn btn-primary" %>
+<% if logged_in? %>
+  <p>Hola, <%= current_user.username %></p>
+  <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-danger" %>
+<% else %>
+  <%= link_to "Iniciar sesión", login_path, class: "btn btn-primary" %>
+<% end %>
 
 
 <ul>
   <% @products.each do |product| %>
     <li>
       <strong><%= product[:name] %></strong> - $<%= product[:price] %>
-      <p><%= product[:description] %></p>
-      <%= button_to "Agregar al carrito", add_to_cart_path(product[:id]), method: :post %>
+      <p><%= product[:description] %></p> 
+      <strong>Stock: <%= product[:stock] %></strong><br>
+
+      <% if current_user %>
+        <%= button_to "Agregar al carrito", add_to_cart_path(product[:id]), method: :post %>
+      <% else %>
+        <p style="color: red;"><em>Inicia sesión o regístrate para agregar este producto al carrito.</em></p>
+      <% end %>
     </li>
   <% end %>
 </ul>
 
 <hr>
 
-<%= link_to "Ver carrito", cart_path, class: "btn" %>
+<% if current_user %>
+  <%= link_to "Ver carrito", cart_path, class: "btn btn-success" %>
+<% else %>
+  <p style="color: red;"><em>Por favor, inicia sesión o regístrate para ver el carrito.</em></p>
+<% end %>

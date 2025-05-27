@@ -13,9 +13,23 @@
   </ul>
 
   <%= button_to "Cancelar compra", clear_cart_path, method: :delete, data: { confirm: "¿Estás seguro de cancelar la compra?" }, class: "btn btn-danger" %>
+
+  <!-- Botón para generar una orden -->
+  <%= button_to "Generar Orden", create_order_path, method: :post, class: "btn btn-primary" %>
 <% end %>
 
 <%= link_to "Seguir comprando", products_path %>
 
+<hr>
 
+<% if @last_order %>
+  <h2>Orden generada</h2>
+  <p><strong>Estado:</strong> <%= @last_order.status %></p>
+  <ul>
+    <% @last_order.order_items.each do |item| %>
+      <li><%= item.product.name %> - Cantidad: <%= item.quantity %></li>
+    <% end %>
+  </ul>
+  <p><strong>Total:</strong> $<%= @last_order.total_price %></p>
+<% end %>
 

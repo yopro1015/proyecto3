@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   # andres
-  root "products#index"
+  root "products#index", as: "products", as: "root"
 
-  get    "/login",  to: "sessions#new"
-  post   "/login",  to: "sessions#create"
-  delete "/logout", to: "sessions#elimnar"
+  get '/login',  to: 'sessions#new'
+  post '/login', to: 'sessions#create'
+  delete '/logout', to: 'sessions#destroy'
   get "/admin", to: "pages#admin"
   get "/cocinero", to: "pages#cocinero"
   get "/hola", to: "pages#hola"
@@ -19,9 +19,10 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "/products", to: "products#index"
   post "/cart/add/:id", to: "cart#add", as: "add_to_cart"
-  get "/cart", to: "cart#show", as: "cart"
+  get "/cart", to: "cart#show", as: :cart
   delete "/cart", to: "cart#clear", as: "clear_cart"
   delete "/cart/remove/:id", to: "cart#remove", as: "remove_from_cart"
+  post "/orders/create", to: "orders#create", as: :create_order
 
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
