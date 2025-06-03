@@ -1,28 +1,184 @@
-<h1>Pedido #<%= @order.id %></h1>
+<title>Detalle del Pedido</title>
+  <body>
+  <div class="container">
+    <h1>Detalle del Pedido</h1>
 
-<p><strong>Cliente:</strong> <%= @order.user.username %></p>
-<p><strong>Total:</strong> <%= number_to_currency(@order.total) %></p>
-<p><strong>Estado:</strong> <%= @order.status.capitalize %></p>
+    <div class="order-details">
+      <div><span class="label">ID del pedido:</span> #12345</div>
+      <div><span class="label">Cliente:</span> Ana López</div>
+      <div><span class="label">Fecha:</span> 03/06/2025</div>
+      <div><span class="label">Estado:</span> En proceso</div>
+    </div>
 
-<h2>Productos</h2>
-<ul>
-  <% @order.order_products.includes(:product).each do |order_product| %>
-    <li>
-      <%= order_product.product.name %> — Cantidad: <%= order_product.quantity %> — Precio unitario: <%= number_to_currency(order_product.product.price) %>
-    </li>
-  <% end %>
-</ul>
+    <h2 class="section-title">Productos</h2>
+    <ul class="product-list">
+      <li class="product-item">
+        <div class="product-name">Camisa Verde</div>
+        <div class="product-info">Cantidad: 2 | Precio: $25.000</div>
+      </li>
+      <li class="product-item">
+        <div class="product-name">Pantalón Negro</div>
+        <div class="product-info">Cantidad: 1 | Precio: $40.000</div>
+      </li>
+    </ul>
 
-<h2>Cambiar estado del pedido</h2>
-<%= form_with model: [:admin, @order], local: true do |form| %>
-  <div>
-    <%= form.label :status, "Estado" %><br>
-    <%= form.select :status, ["pendiente", "en preparación", "enviado", "entregado"] %>
+    <div class="update-status-section">
+      <h2>Cambiar estado del pedido</h2>
+      <form>
+        <div class="form-group">
+          <label for="estado">Nuevo estado:</label>
+          <select id="estado" class="form-select">
+            <option>En proceso</option>
+            <option>Enviado</option>
+            <option>Entregado</option>
+            <option>Cancelado</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-update">Actualizar Estado</button>
+      </form>
+    </div>
+
+    <div class="back-link">
+      <a href="<%= admin_orders_path %>" class="btn-back">← Volver al listado de pedidos</a>
+    </div>
   </div>
+</body>
+</html>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
 
-  <br>
-  <%= form.submit "Actualizar estado" %>
-<% end %>
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      padding: 2rem;
+      border-top: 6px solid #15803d;
+    }
 
-<br>
-<%= link_to "← Volver al listado", admin_orders_path %>
+    h1 {
+      text-align: center;
+      color: #15803d;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin: 2rem 0 1rem 0;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    /* Sección Datos del pedido */
+    .order-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    .order-details div {
+      padding: 8px 0;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #111827;
+    }
+
+    /* Sección Productos */
+    .product-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-item {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-name {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #111827;
+    }
+
+    .product-info {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    /* Sección Cambiar estado */
+    .update-status-section {
+      margin-top: 2rem;
+      background-color: #ffffff;
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border-top: 5px solid #15803d;
+    }
+
+    .update-status-section h2 {
+      font-size: 1.4rem;
+      color: #064e3b;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+
+    .btn-update {
+      background-color: #15803d;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-update:hover {
+      background-color: #166534;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .btn-back {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn-back:hover {
+      text-decoration: underline;
+    }
+ </style>
+</head>
+</html>

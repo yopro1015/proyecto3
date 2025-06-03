@@ -1,45 +1,143 @@
-<h1>Editar Usuario</h1>
+<h1>Carrito de Compras</h1>
 
-<%= form_with model: @user, local: true do |f| %>
-  <% if @user.errors.any? %>
-    <div class="errores">
-      <h2><%= pluralize(@user.errors.count, "error") %> impiden guardar el usuario:</h2>
-      <ul>
-        <% @user.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<% if @cart_items.empty? %>
+  <p>Tu carrito está vacío.</p>
+<% else %>
+  <ul>
+    <% @cart_items.each_with_index do |item, index| %>
+      <li>
+        <%= item.name %> - $<%= item.price %>
+        <%= button_to "Quitar", remove_from_cart_path(session[:cart][index]), method: :delete, data: { confirm: "¿Eliminar este producto?" } %>
+      </li>
+    <% end %>
+  </ul>
 
-  <div class="campo">
-    <%= f.label :username, "Nombre de usuario" %><br>
-    <%= f.text_field :username, required: true %>
-  </div>
+  <%= button_to "Cancelar compra", clear_cart_path, method: :delete, data: { confirm: "¿Estás seguro de cancelar la compra?" }, class: "btn btn-danger" %>
 
-  <div class="campo">
-    <%= f.label :email, "Correo electrónico" %><br>
-    <%= f.email_field :email, required: true %>
-  </div>
+  <!-- Botón para generar una orden -->
+  <%= button_to "Generar Orden", create_order_path, method: :post %>
 
-  <div class="campo">
-    <%= f.label :role, "Rol" %><br>
-    <%= f.select :role, value: "usuario" %>
-  </div>
-
-  <div class="acciones">
-    <%= f.submit "Actualizar Usuario" %>
-  </div>
 <% end %>
 
-<%= link_to "Volver1", users_path %>
+<%= link_to "Seguir comprando", products_path %>
+
+<hr>
+
+<% if @user_orders.any? %>
+  <h2>Tus órdenes</h2>
+
+  <% @user_orders.each do |order| %>
+    <div class="order">
+      <p><strong>ID de la orden:</strong> <%= order.id %></p>
+      <p><strong>Estado:</strong> <%= order.status || "Sin estado definido" %></p>
+      <ul>
+        <% order.order_products.each do |item| %>
+          <li>
+            <%= item.product.name %> - Cantidad: <%= item.quantity %> - Subtotal: $<%= item.product.price * item.quantity %>
+          </li>
+        <% end %>
+      </ul>
+      <p><strong>Total:</strong> $<%= order.total %></p>
+    </div>
+    <hr>
+  <% end %>
+
+<% else %>
+  <p>No has generado ninguna orden aún.</p>
+<% end %>
 
 <style>
-  .campo {
-    margin-bottom: 15px;
-  }
-  .errores {
-    color: red;
-    margin-bottom: 20px;
-  }
-</style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+h1, h2 {
+  color: #1f2937;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  background-color: #ffffff;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order {
+  background-color: #fefefe;
+  border: 1px solid #e5e7eb;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Botones principales */
+button, .btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+/* Botón eliminar item */
+button[data-method="delete"] {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+button[data-method="delete"]:hover {
+  background-color: #fecaca;
+}
+
+/* Botón generar orden */
+button[data-method="post"] {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+button[data-method="post"]:hover {
+  background-color: #1d4ed8;
+}
+
+/* Botón cancelar compra */
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+  border: 1px solid transparent;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Enlace para seguir comprando */
+a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+<style>
+
+

@@ -10,6 +10,9 @@ class CartController < ApplicationController
     product_ids = session[:cart] || []
     @cart_items = product_ids.map { |id| Product.find_by(id: id) }.compact
 
+    # Asegúrate de que siempre sea un arreglo
+    @cart_items ||= []
+
     if logged_in?
       @user_orders = current_user.orders.includes(order_products: :product).order(created_at: :desc)
     else

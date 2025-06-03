@@ -1,6 +1,80 @@
-<h1>Administrar Usuarios</h1>
-<p>Bienvenido, <%= current_user.username %></p>
+<div class="admin-container">
+  <h1>Administrar Usuarios</h1>
+  <p>Bienvenido, <strong>Admin</strong></p>
 
-<p><%= link_to "Ver usuarios creados", users_path %></p>
-<p><%= link_to "Volver al centro de administracion de pedidos", admin_orders_path %></p>
+  <div class="button-row">
+    <a href="/users" class="btn blue">Ver usuarios creados</a>
+    <a href="/admin/orders" class="btn dark">Volver al centro de administración de pedidos</a>
+  </div>
+</div>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdfdfd;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .admin-container {
+    background-color: #fff;
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    color: #1b1b1b;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+
+  .button-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn.blue {
+    background: linear-gradient(to right, #2e7d32, #c62828);
+    color: white;
+  }
+
+  .btn.blue:hover {
+    background-color: #1e40af; /* blue-800 */
+  }
+
+  .btn.dark {
+    background: linear-gradient(to right, #1b5e20, #b71c1c);
+    color: white;
+  }
+
+  .btn.dark:hover {
+    background-color: #1f2937; /* gray-800 */
+  }
+</style>
+
+
 

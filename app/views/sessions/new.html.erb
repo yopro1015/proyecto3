@@ -1,4 +1,5 @@
 <!-- app/views/sessions/new.html.erb -->
+<!-- app/views/sessions/style.css -->
 
 <div class="formulario-login">
   <h1>Iniciar sesión</h1>
@@ -29,26 +30,100 @@
 </div>
 
 <style>
-  .formulario-login {
-    max-width: 400px;
-    margin: 50px auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background: #f9f9f9;
-  }
-  .campo {
-    margin-bottom: 15px;
-  }
-  .alert {
-    color: red;
-    margin-bottom: 15px;
-  }
-  .acciones {
-    text-align: center;
-  }
-  .registro {
-    margin-top: 20px;
-    text-align: center;
-  }
-</style>
+body {
+  background-color: #fdfdfd;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.formulario-login {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.formulario-login h1 {
+  color: #1b1b1b;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.formulario-login p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.campo {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  color: #1b5e20;
+  margin-bottom: 0.4rem;
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background-color: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.campo input:focus {
+  border-color: #4caf50;
+  background-color: #f1f8e9;
+  outline: none;
+}
+
+.acciones input[type="submit"] {
+  background: linear-gradient(to right, #2e7d32, #c62828);
+  color: white;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease;
+}
+
+.acciones input[type="submit"]:hover {
+  background: linear-gradient(to right, #1b5e20, #b71c1c);
+}
+
+.registro {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.registro a {
+  color: #c62828;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.registro a:hover {
+  text-decoration: underline;
+  color: #ad1b1b;
+}
+
+<style>

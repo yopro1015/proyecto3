@@ -1,6 +1,8 @@
 <!-- app/views/users/new.html.erb -->
 
-<h1>Registro de Usuario</h1>
+<div class="formulario-login">
+  <h1>Registro de Usuario</h1>
+
 
 
 
@@ -18,22 +20,22 @@
 
   <div class="campo">
     <%= f.label :username, "Nombre de usuario" %><br>
-    <%= f.text_field :username, required: true %>
+    <%= f.text_field :username, required: true , placeholder:"nombre de usuario" %>
   </div>
 
   <div class="campo">
     <%= f.label :email, "Correo electrónico" %><br>
-    <%= f.email_field :email, required: true %>
+    <%= f.email_field :email, required: true,placeholder:"correo electronico" %>
   </div>
 
   <div class="campo">
     <%= f.label :password, "Contraseña" %><br>
-    <%= f.password_field :password, required: true %>
+    <%= f.password_field :password, required: true,placeholder:"contraseña" %>
   </div>
 
   <div class="campo">
     <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
-    <%= f.password_field :password_confirmation, required: true %>
+    <%= f.password_field :password_confirmation, required: true,placeholder:"confirmar contraseña" %>
   </div>
   
   <div class="acciones">
@@ -41,15 +43,102 @@
   </div>
 <% end %>
 
-<p><%= link_to "volver", root_path %></p>
-
+<div class="volver">
+  <%= link_to "volver",root_path %>
+  </div>
+</div>
 
 <style>
-  .campo {
-    margin-bottom: 15px;
-  }
-  .errores {
-    color: red;
-    margin-bottom: 20px;
-  }
-</style>
+
+body {
+  background-color: #fdfdfd;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.formulario-login {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+}
+
+formulario-login h1 {
+  color: #1b1b1b;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.campo {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+.campo label {
+  display: block;
+  font-weight: 600;
+  color: #1b5e20;
+  margin-bottom: 0.4rem;
+}
+.campo input {
+  width: 90%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background-color: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.campo input:focus {
+  border-color: #4caf50;
+  background-color: #f1f8e9;
+  outline: none;
+}
+.acciones input[type="submit"] {
+  background: linear-gradient(to right, #2e7d32, #c62828);
+  color: white;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s ease;
+}
+
+.acciones input[type="submit"]:hover {
+  background: linear-gradient(to right, #1b5e20, #b71c1c);
+}
+
+.volver {
+  margin-top: 1.5rem;
+  font-size: 1 rem;
+  color: #333;
+}
+
+.volver a {
+  color: #c62828;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.volver a:hover {
+  text-decoration: underline;
+  color: #ad1b1b;
+}
+
+<style>
+
+
+

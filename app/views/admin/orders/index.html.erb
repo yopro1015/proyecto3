@@ -1,19 +1,204 @@
-<h1>Pedidos</h1>
+<div class="container">
 
-<div style="display: flex; flex-wrap: wrap; gap: 1rem;">
-  <% if current_user.admin? %>
-    <%= link_to "Administrar usuarios", admin_path, class: "btn btn-primary" %>
+  <!-- Botón arriba para seguir comprando -->
+  <div class="top-button">
+    <%= link_to "← Seguir comprando", products_path, class: "btn btn-outline-success" %>
+  </div>
+
+  <h1>🛒 Carrito de Compras</h1>
+
+  <% if @cart_items.present? && @cart_items.any? %>
+    <ul class="cart-list">
+      <% @cart_items.each do |item| %>
+        <li class="cart-item">
+          <div class="item-details">
+            <span><strong><%= item.name %></strong></span>
+            <span>$<%= item.price %></span>
+          </div>
+          <%= button_to "Quitar", remove_from_cart_path(item.id), method: :delete, data: { confirm: "¿Eliminar este producto?" }, class: "btn btn-outline-danger" %>
+        </li>
+      <% end %>
+    </ul>
+
+    <div class="cart-actions">
+      <%= button_to "Cancelar compra", clear_cart_path, method: :delete, data: { confirm: "¿Estás seguro de cancelar la compra?" }, class: "btn btn-danger" %>
+      <%= button_to "Generar Orden", create_order_path, method: :post, class: "btn btn-primary" %>
+    </div>
+  <% else %>
+    <p class="empty-cart">Tu carrito está vacío.</p>
   <% end %>
 
-  <% @orders.each do |order| %>
-    <%= link_to admin_order_path(order), style: "text-decoration: none; color: inherit;" do %>
-      <div 
-        style="border: 1px solid #ccc; padding: 1rem; border-radius: 10px; width: 300px; cursor: pointer;" 
-      >
-        <p><strong>Cliente:</strong> <%= order.user.username %></p>
-        <p><strong>Total:</strong> <%= number_to_currency(order.total) %></p>
-        <p><strong>Estado:</strong> <%= order.status.capitalize %></p>
+  <hr>
+
+  <% if @user_orders.present? && @user_orders.any? %>
+    <h2>📦 Tus órdenes</h2>
+
+    <% @user_orders.each do |order| %>
+      <div class="order-card">
+        <p><strong>ID:</strong> <%= order.id %></p>
+        <p><strong>Estado:</strong> <%= order.status || "Sin estado definido" %></p>
+        <ul class="product-list">
+          <% order.order_products.each do |item| %>
+            <li>
+              <%= item.product.name %> — Cantidad: <%= item.quantity %> — Subtotal: $<%= item.product.price * item.quantity %>
+            </li>
+          <% end %>
+        </ul>
+        <p><strong>Total:</strong> $<%= order.total %></p>
       </div>
     <% end %>
+  <% else %>
+    <p class="no-orders">No has generado ninguna orden aún.</p>
   <% end %>
+
 </div>
+
+<!-- Estilos embebidos -->
+<style>
+  /* Aquí va todo tu CSS igual que antes */
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to right, #f4fef6);
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffffdd;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h1, h2 {
+    color: #111827;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .cart-list, .product-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cart-item, .product-list li {
+    background-color: #fff9ec;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .item-details span {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .cart-actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-danger {
+    background-color: #ef4444;
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background-color: #dc2626;
+  }
+
+  .btn-primary {
+    background-color: #10b981;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #059669;
+  }
+
+  .btn-outline-danger {
+    background-color: transparent;
+    color: #b91c1c;
+    border: 2px solid #b91c1c;
+  }
+
+  .btn-outline-danger:hover {
+    background-color: #fee2e2;
+  }
+
+  .continue-shopping {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .order-card {
+    background-color: #fff7ed;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .empty-cart,
+  .no-orders {
+    color: #6b7280;
+    font-style: italic;
+    text-align: center;
+  }
+
+  hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .top-button {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .btn-outline-success {
+    background-color: #f3f4f6;
+    color: #059669;
+    border: 2px solid #059669;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-success:hover {
+    background-color: #d1fae5;
+  }
+</style>

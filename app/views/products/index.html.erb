@@ -1,33 +1,191 @@
-<h1>Platos disponibles</h1>
+<div class="header">
+  <div class="title-section">
+    <h1>🌮Platos disponibles</h1>
+    <p class="subtitle">Sabores tradicionales de México</p>
+  </div>
 
-<% if logged_in? %>
-  <p>Hola, <%= current_user.username %></p>
-  <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-danger" %>
-<% else %>
-  <%= link_to "Iniciar sesión", login_path, class: "btn btn-primary" %>
-<% end %>
+  <div class="login-section">
+    <% if logged_in? %>
+      <p class="saludo">Hola, <span class="username"><%= current_user.username %></span></p>
+      <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient" %>
+    <% else %>
+      <%= link_to "Iniciar sesión", login_path, class: "btn btn-gradient" %>
+    <% end %>
+  </div>
+</div>
 
-
-<ul>
+<div class="products-container">
   <% @products.each do |product| %>
-    <li>
-      <strong><%= product[:name] %></strong> - $<%= product[:price] %>
-      <p><%= product[:description] %></p> 
-      <strong>Stock: <%= product[:stock] %></strong><br>
+    <div class="product-card">
+      <h3><%= product[:name] %></h3>
+      <p class="price">$<%= product[:price] %> MXN</p>
+      <p><%= product[:description] %></p>
+      <p class="stock">Stock disponible: <strong><%= product[:stock] %> porciones</strong></p>
 
       <% if current_user %>
-        <%= button_to "Agregar al carrito", add_to_cart_path(product[:id]), method: :post %>
+        <%= button_to "Agregar al carrito", add_to_cart_path(product[:id]), method: :post, class: "add-btn" %>
       <% else %>
-        <p style="color: red;"><em>Inicia sesión o regístrate para agregar este producto al carrito.</em></p>
+        <p class="login-reminder">🔒 Inicia sesión para ordenar este delicioso platillo</p>
       <% end %>
-    </li>
+    </div>
   <% end %>
-</ul>
+</div>
 
-<hr>
+<div class="cart-section">
+  <% if current_user %>
+    <%= button_to "Ver carrito", cart_path, method: :get, class: " btn-success" %>
+  <% else %>
+    <p class="login-reminder">Por favor, inicia sesión o regístrate para ver el carrito.</p>
+  <% end %>
+</div>
 
-<% if current_user %>
-  <%= link_to "Ver carrito", cart_path, class: "btn btn-success" %>
-<% else %>
-  <p style="color: red;"><em>Por favor, inicia sesión o regístrate para ver el carrito.</em></p>
-<% end %>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4fef6;
+  margin: 0;
+  padding: 20px;
+}
+
+.header {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 5px solid #15803d;
+}
+
+.title-section h1 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #064e3b;
+  margin: 0;
+}
+
+.subtitle {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.login-section {
+  text-align: right;
+}
+
+.btn-gradient {
+  background: linear-gradient(to right, #15803d, #dc2626);
+  color: white;
+  padding: 10px 25px;
+  font-weight: bold;
+  border-radius: 20px;
+  text-decoration: none;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+}
+
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  border-top: ;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-card h3 {
+  color: #000000;
+  margin-bottom: 5px;
+}
+
+
+.price {
+  font-size: 20px;
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.stock {
+  color: #16a34a;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.login-reminder {
+  color: #dc2626;
+  background-color: #fee2e2;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.add-btn {
+  margin-top: 10px;
+  background-color:#9B9E9C;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: #15803d;
+}
+
+.cart-section {
+  margin-top: 20pxpx;
+  text-align: center;
+}
+
+.saludo {
+font-family: 'Arial', sans-serif;
+font-size: 24px;
+color: #000000;
+background-color: #ecf0f1;
+padding: 15px 20px;
+border-radius: 8px;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+width: fit-content;
+margin: 20px auto;
+text-align: center;
+}
+
+.saludo span.username {
+font-weight: bold;
+color: #939997;
+}
+
+.btn-success {
+  margin-top: 10px;
+  background-color:#4c9141;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-success:hover {
+  background-color: #15803d;
+}
+<style>
+       
+
+
