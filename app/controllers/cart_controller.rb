@@ -35,30 +35,47 @@ class CartController < ApplicationController
     redirect_to cart_path, notice: "Producto eliminado del carrito."
   end
   
-  def create_order
-    if session[:cart].blank?
-      redirect_to cart_path, alert: "Tu carrito está vacío."
-      return
-    end
-
-    product_counts = session[:cart].tally
-
-    # Crea la orden para el usuario actual, con estado pendiente
-    order = Order.create!(user: current_user, status: "pendiente")
-
-    # Asocia productos y cantidades
-    product_counts.each do |product_id, quantity|
-      order.order_products.create!(product_id: product_id, quantity: quantity)
-    end
-
-    # Limpia el carrito y guarda la última orden
-    session[:last_order_id] = order.id
-    session[:cart] = []
-
-    redirect_to cart_path, notice: "Orden creada exitosamente."
-  rescue => e
-    redirect_to cart_path, alert: "Ocurrió un error al crear la orden: #{e.message}"
+def create_order
+  if session[:cart].blank?
+    redirect_to cart_path, alert: "Tu carrito está vacío."
+    return
   end
+
+  user = User.find_by(id: session[:user_id])
+  unless user
+    redirect_to login_path, alert: "Debes iniciar sesión para realizar un pedido."
+    return
+  end
+
+  product_counts = session[:cart].tally
+
+  # Calcula el total
+  total = product_counts.sum do |product_id, quantity|
+    product = Product.find(product_id)
+    product.price * quantity
+  end
+
+  # Crea la orden asociada al usuario, agregando el nombre de usuario en customer_name
+  order = Order.create!(
+    user_id: user.id,
+    customer_name: user.username,  # Asumiendo que tienes alguno de esos campos
+    status: "pendiente",
+    total: total
+  )
+
+  # Asocia productos a la orden
+  product_counts.each do |product_id, quantity|
+    order.order_products.create!(product_id: product_id, quantity: quantity)
+  end
+
+  # Limpiar carrito y guardar ID de la orden creada
+  session[:last_order_id] = order.id
+  session[:cart] = []
+
+  redirect_to cart_path, notice: "Orden creada exitosamente."
+rescue => e
+  redirect_to cart_path, alert: "Ocurrió un error al crear la orden: #{e.message}"
+end
 
 
 end

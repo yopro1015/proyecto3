@@ -1,45 +1,41 @@
 <title>Detalle del Pedido</title>
-  <body>
+<body>
   <div class="container">
     <h1>Detalle del Pedido</h1>
 
     <div class="order-details">
-      <div><span class="label">ID del pedido:</span> #12345</div>
-      <div><span class="label">Cliente:</span> Ana López</div>
-      <div><span class="label">Fecha:</span> 03/06/2025</div>
-      <div><span class="label">Estado:</span> En proceso</div>
+      <div><span class="label">ID del pedido:</span> #<%= @order.id %></div>
+      <div><span class="label">Cliente:</span> <%= @order.customer_name %></div>
+      <div><span class="label">Fecha:</span> <%= @order.created_at.strftime("%d/%m/%Y") %></div>
+      <div><span class="label">Estado:</span> <%= @order.status.capitalize %></div>
     </div>
 
     <h2 class="section-title">Productos</h2>
     <ul class="product-list">
-      <li class="product-item">
-        <div class="product-name">Camisa Verde</div>
-        <div class="product-info">Cantidad: 2 | Precio: $25.000</div>
-      </li>
-      <li class="product-item">
-        <div class="product-name">Pantalón Negro</div>
-        <div class="product-info">Cantidad: 1 | Precio: $40.000</div>
-      </li>
+      <% @order.order_products.each do |op| %>
+        <li class="product-item">
+          <div class="product-name"><%= op.product.name %></div>
+          <div class="product-info">
+            Cantidad: <%= op.quantity %> | Precio: <%= number_to_currency(op.product.price) %>
+          </div>
+        </li>
+      <% end %>
     </ul>
 
     <div class="update-status-section">
       <h2>Cambiar estado del pedido</h2>
-      <form>
+      <%= form_with model: @order, url: admin_order_path(@order), method: :patch, local: true do |f| %>
+
         <div class="form-group">
-          <label for="estado">Nuevo estado:</label>
-          <select id="estado" class="form-select">
-            <option>En proceso</option>
-            <option>Enviado</option>
-            <option>Entregado</option>
-            <option>Cancelado</option>
-          </select>
+          <%= f.label :status, "Nuevo estado:" %>
+          <%= f.select :status, options_for_select(["pendiente", "en proceso", "enviado", "entregado", "cancelado"], @order.status), {}, class: "form-select" %>
         </div>
-        <button type="submit" class="btn-update">Actualizar Estado</button>
-      </form>
+        <%= f.submit "Actualizar Estado", class: "btn-update" %>
+      <% end %>
     </div>
 
     <div class="back-link">
-      <a href="<%= admin_orders_path %>" class="btn-back">← Volver al listado de pedidos</a>
+      <%= link_to "← Volver al listado de pedidos", admin_orders_path, class: "btn-back" %>
     </div>
   </div>
 </body>

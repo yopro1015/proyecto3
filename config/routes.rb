@@ -6,10 +6,10 @@ Rails.application.routes.draw do
   get '/login',  to: 'sessions#new'
   post '/login', to: 'sessions#create'
   delete '/logout', to: 'sessions#destroy'
-  get "/admin", to: "pages#admin"
+  get "/admin", to: "pages#admin", as: "pages_admin"
   get "/cocinero", to: "pages#cocinero"
   get "/hola", to: "pages#hola"
-  get "pages/admin", to: "pages#admin", as: "pages_admin"
+
   post "/users/:id/eliminar", to: "users#eliminar", as: "borrar_usuario"
 
   resources :users, except: [ :show ]
@@ -32,6 +32,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   namespace :admin do
+
     resources :orders, only: [ :index, :show, :update ]
     resources :users, only: [:new, :create]
   end

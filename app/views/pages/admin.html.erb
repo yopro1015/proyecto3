@@ -1,10 +1,10 @@
 <div class="admin-container">
   <h1>Administrar Usuarios</h1>
   <p>Bienvenido, <strong>Admin</strong></p>
-
+  <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient" %>
   <div class="button-row">
     <a href="/users" class="btn blue">Ver usuarios creados</a>
-    <a href="/admin/orders" class="btn dark">Volver al centro de administración de pedidos</a>
+    <a href="/admin/orders" class="btn dark">ir a centro de administración de pedidos</a>
   </div>
 </div>
 
@@ -74,6 +74,29 @@
   .btn.dark:hover {
     background-color: #1f2937; /* gray-800 */
   }
+  .btn-gradient {
+  background: linear-gradient(90deg, #ef4444, #b91c1c); /* rojo degradado */
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(185, 28, 28, 0.3);
+  margin-bottom: 10px;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+  box-shadow: 0 6px 12px rgba(139, 0, 0, 0.5);
+}
+
+.btn-gradient:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.6);
+}
+
 </style>
 
 
