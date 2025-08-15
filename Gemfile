@@ -65,5 +65,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "sqlite3", "~> 1.7"
+gem "sqlite3", "~> 2.7"
 gem "browser"
