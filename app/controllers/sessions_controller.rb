@@ -11,9 +11,9 @@ class SessionsController < ApplicationController
 
       # Redirección según el rol del usuario
       if user.admin?
-        redirect_to admin_orders_path
+        redirect_to products_path
       elsif user.cocinero?
-        redirect_to admin_orders_path
+        redirect_to cocinero_path
       else
         redirect_to products_path
       end

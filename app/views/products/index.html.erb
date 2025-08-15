@@ -7,7 +7,14 @@
   <div class="login-section">
     <% if logged_in? %>
       <p class="saludo">Hola, <span class="username"><%= current_user.username %></span></p>
-      <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient" %>
+      
+      <div class="btn-group" style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem;">
+        <% if current_user.role == "admin" %>
+          <%= link_to "Panel Admin", pages_admin_path, class: "btn btn-gradient" %>
+        <% end %>
+        <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient btn-danger" %>
+      </div>
+      
     <% else %>
       <%= link_to "Iniciar sesión", login_path, class: "btn btn-gradient" %>
     <% end %>

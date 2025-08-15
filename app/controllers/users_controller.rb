@@ -23,7 +23,11 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params_create)
     if @user.save
-      redirect_to login_path, notice: "Usuario creado con éxito. Inicia sesión."
+      if current_user&.admin?
+        redirect_to users_path, notice: "Usuario creado exitosamente."
+      else
+        redirect_to login_path, notice: "Usuario creado con éxito. Inicia sesión."
+      end
     else
       render :new, status: :unprocessable_entity
     end
@@ -63,9 +67,9 @@ class UsersController < ApplicationController
 
   # Para creación (por admin o registro normal)
   def user_params_create
-    permitted = [:username, :email, :password, :password_confirmation]
+    permitted = [ :username, :email, :password, :password_confirmation ]
     permitted << :role if current_user&.admin?
-    
+
     params.require(:user).permit(permitted).tap do |whitelisted|
       whitelisted[:role] ||= "usuario"
     end

@@ -1,10 +1,12 @@
 <div class="admin-container">
   <h1>Administrar Usuarios</h1>
   <p>Bienvenido, <strong>Admin</strong></p>
-  <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient" %>
+  
   <div class="button-row">
     <a href="/users" class="btn blue">Ver usuarios creados</a>
     <a href="/admin/orders" class="btn dark">ir a centro de administración de pedidos</a>
+    <%= link_to "pagina principal", products_path, class: "btn btn-gradient"%>
+    <%= button_to "Cerrar sesión", logout_path, method: :delete, class: "btn btn-gradient" %>
   </div>
 </div>
 

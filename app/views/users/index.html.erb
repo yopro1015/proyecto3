@@ -17,10 +17,10 @@
         <td><%= h user.role.capitalize %></td>
         <td>
           <%= link_to "Editar", edit_user_path(user), class: "accion editar" %>
-          <%= form_with url: borrar_usuario_path(user), method: :post, class: "form-inline" do %>
-            <%= submit_tag "Eliminar", 
-                  class: "accion eliminar", 
-                  data: { confirm: "¿Seguro que quieres eliminar este usuario?" } %>
+          <% if user.id != current_user.id %>
+            <%= form_with url: borrar_usuario_path(user), method: :post, class: "form-inline" do %>
+              <%= submit_tag "Eliminar", class: "accion eliminar" %>
+            <% end %>
           <% end %>
         </td>
       </tr>

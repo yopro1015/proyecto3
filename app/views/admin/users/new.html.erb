@@ -1,58 +1,54 @@
 <!-- app/views/users/new.html.erb -->
 
-<h1>Registro de Usuario</h1>
+<div class="formulario-registro">
+  <h1>Registro de Usuario</h1>
 
+  <%= form_with model: @user, local: true do |f| %>
+    <% if @user.errors.any? %>
+      <div class="errores">
+        <h2><%= pluralize(@user.errors.count, "error") %> impiden guardar el usuario:</h2>
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
 
+    <div class="campo">
+      <%= f.label :username, "Nombre de usuario" %><br>
+      <%= f.text_field :username, required: true, placeholder: "nombre de usuario" %>
+    </div>
 
-<%= form_with model: @user, local: true do |f| %>
-  <% if @user.errors.any? %>
-    <div class="errores">
-      <h2><%= pluralize(@user.errors.count, "error") %> impiden guardar el usuario:</h2>
-      <ul>
-        <% @user.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
+    <div class="campo">
+      <%= f.label :email, "Correo electrónico" %><br>
+      <%= f.email_field :email, required: true, placeholder: "correo electrónico" %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :password, "Contraseña" %><br>
+      <%= f.password_field :password, required: true, placeholder: "contraseña" %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
+      <%= f.password_field :password_confirmation, required: true, placeholder: "confirmar contraseña" %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :role, "Rol" %><br>
+      <%= f.select :role, [["Admin", "admin"], ["Cocinero", "cocinero"]], {}, { required: true } %>
+    </div>
+
+    <div class="acciones">
+      <%= f.submit "Crear Usuario" %>
     </div>
   <% end %>
 
-  <div class="campo">
-    <%= f.label :username, "Nombre de usuario" %><br>
-    <%= f.text_field :username, required: true %>
-  </div>
-
-  <div class="campo">
-    <%= f.label :email, "Correo electrónico" %><br>
-    <%= f.email_field :email, required: true %>
-  </div>
-
-  <div class="campo">
-    <%= f.label :password, "Contraseña" %><br>
-    <%= f.password_field :password, required: true %>
-  </div>
-
-  <div class="campo">
-    <%= f.label :password_confirmation, "Confirmar contraseña" %><br>
-    <%= f.password_field :password_confirmation, required: true %>
-  </div>
-
-  <div class="campo">
-    <%= f.label :role, "Rol" %><br>
-    <%= f.select :role, [["Usuario", "usuario"], ["Admin", "admin"], ["Cocinero", "cocinero"]], {}, { required: true } %>
-  </div>
-
-
-  <div class="acciones">
-    <%= f.submit "Crear Usuario" %>
-  </div>
-<% end %>
-  
-<p><%= link_to "volver", root_path %></p>
-
+  <%= link_to "volver", root_path %>
+</div>
 
 <style>
- 
-
 * {
   margin: 0;
   padding: 0;
@@ -168,12 +164,4 @@ a:hover {
   color: #b71c1c;
   text-decoration: underline;
 }
-
-
-
-
 </style>
-
-        
-
-        
